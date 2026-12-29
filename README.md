@@ -1,4 +1,4 @@
-# دفتري
+# Daftari
 1. أنشئ مستودعاً على GitHub وارفع كل هذه الملفات في جذره.
 2. Settings ← Pages ← Deploy from a branch ← main / root ← Save.
 3. افتح الرابط الذي يظهر في Chrome، ثم القائمة ← "إضافة إلى الشاشة الرئيسية".
