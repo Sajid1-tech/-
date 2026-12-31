@@ -38,7 +38,7 @@ label.shot:has(#scan){display:table;margin:10px 0 4px;padding:8px 16px;font-size
 <nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
 <section id="s0">
 <input id="sup" placeholder="المورّد / الجهة"><input id="num" placeholder="رقم الفاتورة"><input id="date" type="date">
-<div class="box"><h3>صورة الفاتورة</h3><label>القسم<select id="scat"><option value="">تلقائي من عنوان الفاتورة</option></select></label><label class="shot">📄 إضافة صورة الفاتورة<input id="scan" type="file" accept="image/*" hidden></label><div id="sres" role="status" style="white-space:pre-line"></div></div>
+<div class="box"><h3>صورة الفاتورة</h3><label>القسم<select id="scat"><option value="">تلقائي من عنوان الفاتورة</option></select></label><label class="shot">📄 إضافة صورة الفاتورة<input id="scan" type="file" accept="image/*" hidden></label><details><summary>إعدادات القراءة التلقائية</summary><input id="srv" type="url" dir="ltr" placeholder="رابط الخادم https://...workers.dev"><input id="spw" type="password" placeholder="كلمة سر التطبيق"><button id="ssave">حفظ الإعدادات</button></details><div id="sres" role="status" style="white-space:pre-line"></div></div>
 <div class="box"><h3>المشتريات والمبالغ</h3><div id="buy"></div><div id="total" class="tot"></div></div>
 <div class="box"><h3>الراجع</h3><div id="ret"></div><button data-add="ret">+ راجع</button><div id="rett" class="tot"></div></div>
 <div class="box"><h3>التالف</h3><div id="bad"></div><button data-add="bad">+ تالف</button><div id="badt" class="tot"></div></div>
@@ -60,7 +60,7 @@ label.shot:has(#scan){display:table;margin:10px 0 4px;padding:8px 16px;font-size
 <div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,application/json"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 3</p></main>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 4</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
@@ -173,7 +173,10 @@ $("cam2").onchange=$("cam").onchange;
 let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("inst").hidden=matchMedia("(display-mode: standalone)").matches});addEventListener("appinstalled",()=>$("inst").hidden=true);
 if(matchMedia("(display-mode: standalone)").matches)$("inst").hidden=true;
 $("inst").onclick=async()=>{if(ip){ip.prompt();ip=null;$("inst").hidden=true}else say("افتح رابط GitHub في Chrome ثم القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية»")};
-let scanId=null,ask=null;
+let scanId=null,ask=null,W={};try{W=JSON.parse(localStorage.getItem("wdsrv")||"{}")}catch(e){}
+$("srv").value=W.url||"";$("spw").value=W.pw||"";
+$("ssave").onclick=()=>{W={url:$("srv").value.trim(),pw:$("spw").value};try{localStorage.setItem("wdsrv",JSON.stringify(W));say("حُفظت الإعدادات")}catch(e){say("تعذّر الحفظ")}};
+async function server(data){const r=await fetch(W.url,{method:"POST",headers:{"content-type":"application/json","x-app-password":W.pw},body:JSON.stringify({image:data.split(",")[1]})});if(!r.ok)throw new Error(r.status);return r.json()}
 for(const k in C)el("option",C[k],null,$("scat")).value=k;
 window.claude?.use("sample").then(a=>ask=a);
 const PROMPT=`هذه صورة فاتورة شراء عراقية قد تكون بخط اليد وأرقام عربية. أعد JSON فقط بالشكل:
@@ -183,14 +186,14 @@ q الوزن أو العدد، u من: كغم، غم، قطعة، كارتون. 
 $("scan").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const out=t=>$("sres").textContent=t;try{
 const b=await createImageBitmap(f),r=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*r;c.height=b.height*r;c.getContext("2d").drawImage(b,0,0,c.width,c.height);const data=c.toDataURL("image/jpeg",.85);
 if(dbx)store("readwrite").add({rep:"inv",sec:"inv",data}).onsuccess=ev=>{scanId=ev.target.result;load()};
-if(!ask)return out("أُرفقت الصورة وتُحفظ مع الفاتورة. القراءة التلقائية تعمل فقط داخل Claude، فأدخل الأصناف يدوياً.");
-out("جارٍ قراءة الفاتورة...");const d=await ask.json(PROMPT,{images:blob(data),modelTier:"complex",cache:false});
+if(!ask&&!W.url)return out("أُرفقت الصورة. للقراءة التلقائية أدخل رابط الخادم في الإعدادات.");
+out("جارٍ قراءة الفاتورة...");const d=W.url?await server(data):await ask.json(PROMPT,{images:blob(data),modelTier:"complex",cache:false});
 const k=$("scat").value||(C[d.category]?d.category:"dry"),items=Array.isArray(d.items)?d.items:[];if(!items.length)return out("لم أستطع قراءة أصناف. صوّر الفاتورة بوضوح أكثر.");
 [...$(k).children].forEach(row=>{if(![...row.querySelectorAll("input")].some(i=>i.value))row.remove()});
 for(const o of items)addRow(k,{n:String(o.n||""),q:String(o.q||""),u:["كغم","غم","قطعة","كارتون"].includes(o.u)?o.u:"كغم",p:String(o.p||""),a:String(o.a||""),c:o.c=="USD"?"USD":"IQD"});
 if(!$("sup").value)$("sup").value=d.supplier||"";if(!$("num").value)$("num").value=d.number||"";if(/^\d{4}-\d\d-\d\d$/.test(d.date))$("date").value=d.date;
 $(k).parentNode.open=true;totals();const t=sum(items,"a");out(`أضيفت ${items.length} أصناف إلى ${C[k]}. راجعها مع الورقة ثم احفظ.`+(num(d.total)&&Math.abs(num(d.total)-t)>1?`\nتنبيه: مجموع الأسطر ${fmt(t)} والمكتوب ${fmt(num(d.total))}`:""))
-}catch(x){out("لم تكتمل القراءة. حاول مرة أخرى أو أدخل الأصناف يدوياً.")}};
+}catch(x){out(x.message=="401"?"كلمة السر غير صحيحة.":"لم تكتمل القراءة"+(x.message?" ("+x.message+")":"")+". حاول مرة أخرى أو أدخل الأصناف يدوياً.")}};
 go(0);invoices();sheet();jobs();
 window.claude?.use("downloads").then(d=>dl=d);
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
