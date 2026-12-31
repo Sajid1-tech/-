@@ -34,9 +34,24 @@ nav button{padding:6px 2px;font-size:13px}
 .shot{display:block;background:var(--acc);color:var(--on);border-radius:12px;padding:18px;text-align:center;font-size:20px;font-weight:700;margin-bottom:10px;cursor:pointer}@media print{.shot{display:none}}
 nav button{border-color:var(--line)}h3{letter-spacing:.3px}#inst{display:block;width:100%}#inst[hidden]{display:none}@media print{#inst{display:none}}
 label.shot:has(#scan){display:table;margin:10px 0 4px;padding:8px 16px;font-size:14px;border-radius:8px}
+header{display:flex;align-items:center;gap:10px;max-width:900px;margin:auto;padding:10px;background:#14213d;color:#f0d58a;border-radius:0 0 16px 16px}
+header img{width:84px;height:46px;object-fit:cover;background:#fff;border-radius:10px}header b{font-size:20px;display:block;line-height:1.3}header small{opacity:.85}header div{flex:1}
+#theme{background:transparent;color:#f0d58a;border-color:#f0d58a}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;flex-wrap:nowrap;gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line)}
+nav button,nav button.on{flex:1 1 0;min-width:0;padding:4px 0;font-size:11px;border:0}nav button::before{display:block;font-size:20px;line-height:1.4}
+nav button:nth-child(1)::before{content:"🧾"}nav button:nth-child(2)::before{content:"📷"}nav button:nth-child(3)::before{content:"👥"}nav button:nth-child(4)::before{content:"⏰"}nav button:nth-child(5)::before{content:"📊"}nav button:nth-child(6)::before{content:"🏗️"}
+body{padding-bottom:90px}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;background:#14213d;color:#f0d58a;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;text-align:center;box-shadow:0 6px 18px #0005;min-height:0}#msg:empty{display:none}
+#sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}#sum div{background:#14213d;color:#f0d58a;border-radius:12px;padding:10px;font-weight:700}#sum small{display:block;font-weight:400;opacity:.85}#sum div:last-child{grid-column:1/-1}
+#buy details{border-inline-start:4px solid var(--c,var(--line));padding-inline-start:8px;margin-bottom:4px}
+#s-veg::before{content:"🥬 "}#s-frz::before{content:"❄️ "}#s-fre::before{content:"🥩 "}#s-dry::before{content:"🌾 "}#s-cln::before{content:"🧼 "}#s-mgr::before{content:"👔 "}
+details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--c:#b23a48}details:has(#dry){--c:#c08a2e}details:has(#cln){--c:#2a9d9a}details:has(#mgr){--c:#6b4fa0}
+#splash{position:fixed;inset:0;z-index:20;background:#14213d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f0d58a;font-size:28px;font-weight:700;pointer-events:none;animation:bye .5s 1.2s forwards}#splash img{width:220px;height:120px;object-fit:cover;background:#fff;border-radius:18px}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@media print{header,#splash,#sum,nav,#msg{display:none!important}body{padding:0}}
 </style></head><body>
-<nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
-<section id="s0">
+<div id="splash"><img alt="EDC">Daftari</div><header><img alt="EDC"><div><b>Daftari</b><small id="today"></small></div><button id="theme" aria-label="الوضع الليلي">🌙</button></header><nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
+<section id="s0"><div id="sum"></div>
 <input id="sup" placeholder="المورّد / الجهة"><input id="num" placeholder="رقم الفاتورة"><input id="date" type="date">
 <div class="box"><h3>صورة الفاتورة</h3><label>القسم<select id="scat"><option value="">تلقائي من عنوان الفاتورة</option></select></label><label class="shot">📄 إضافة صورة الفاتورة<input id="scan" type="file" accept="image/*" hidden></label><details><summary>إعدادات القراءة التلقائية</summary><input id="srv" type="url" dir="ltr" placeholder="رابط الخادم https://...workers.dev"><input id="spw" type="password" placeholder="كلمة سر التطبيق"><button id="ssave">حفظ الإعدادات</button></details><div id="sres" role="status" style="white-space:pre-line"></div></div>
 <div class="box"><h3>المشتريات والمبالغ</h3><div id="buy"></div><div id="total" class="tot"></div></div>
@@ -60,14 +75,14 @@ label.shot:has(#scan){display:table;margin:10px 0 4px;padding:8px 16px;font-size
 <div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,application/json"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 4</p></main>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 5</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 let S={inv:[],names:[],marks:{},jobs:[],title:"",logo:""},pics=[],dbx,dl=null;
 try{Object.assign(S,JSON.parse(localStorage.getItem("wd")||"{}"))}catch(e){}
-const say=t=>$("msg").textContent=t;
+let tm;const say=t=>{$("msg").textContent=t;clearTimeout(tm);if(t)tm=setTimeout(()=>$("msg").textContent="",4000)};
 const put=()=>{try{localStorage.setItem("wd",JSON.stringify(S))}catch(e){say("تعذّر الحفظ على هذا الجهاز")}};
 const el=(tag,text,fn,par)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;par&&par.append(e);return e};
 const tabs=["الفواتير","الصور","الحضور","الجدولة","التقارير","العمليات"];
@@ -93,7 +108,10 @@ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addRow(b.datase
 const list=(t,rows,f)=>rows&&rows.length?`\n${t}:\n`+rows.map(f).join("\n"):"";
 const invText=v=>{if(!v.buy)return `فاتورة ${v.num}\n${v.sup} - ${v.date}\n${v.items}\nالمبلغ: ${v.amt}`;const g=o=>`- ${o.n}: ${o.q||0} | ${o.w||0} كغ`;return `فاتورة ${v.num}\n${v.sup} - ${v.date}`+Object.keys(C).map(k=>{const r=v.buy.filter(o=>(o.k||"dry")==k);return list(C[k],r,o=>`- ${o.n}${o.q?" ("+o.q+" "+(o.u||"")+(o.p?" × "+o.p:"")+")":""}: ${fmt(num(o.a))} ${o.c=="USD"?"دولار":"دينار"}`)+(r.length?"\nمجموع القسم: "+money(r):"")}).join("")+"\nالمجموع الكلي: "+money(v.buy)+list("الراجع",v.ret,g)+list("التالف",v.bad,g)};
 const wa=(t,par)=>{const a=el("a","واتساب",null,par);a.className="btn";a.target="_blank";a.rel="noopener";a.href="https://wa.me/?text="+encodeURIComponent(t)};
-function invoices(){$("inv").textContent="";S.inv.forEach((v,i)=>{const d=el("div","",null,$("inv"));d.className="item";el("b",`${v.sup} | رقم ${v.num} | ${v.buy?money(v.buy):v.amt} | ${v.date}`,null,d);wa(invText(v),d);
+function summary(){const d=new Date(),t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),box=$("sum");box.textContent="";
+const card=(h,v)=>el("small",h,null,el("div",v,null,box)),of=x=>money(S.inv.filter(i=>i.date.startsWith(x)).flatMap(i=>i.buy||[]));
+card("مشتريات اليوم",of(t));card("مشتريات الشهر",of(t.slice(0,7)));card("الفواتير المحفوظة",S.inv.length)}
+function invoices(){summary();$("inv").textContent="";S.inv.forEach((v,i)=>{const d=el("div","",null,$("inv"));d.className="item";el("b",`${v.sup} | رقم ${v.num} | ${v.buy?money(v.buy):v.amt} | ${v.date}`,null,d);wa(invText(v),d);
 el("button","تعديل",()=>{editing=v;$("sup").value=v.sup;$("num").value=v.num;$("date").value=v.date;fill(v.buy?v:{buy:[{n:v.items,a:v.amt}]});say("عدّل ثم اضغط حفظ");scrollTo(0,0)},d);if(v.img)el("button","صورة الفاتورة",()=>{const q=pics.find(x=>x.id==v.img);if(!q)return say("الصورة غير موجودة");const old=d.querySelector("img");if(old)old.remove();else el("img","",null,d).src=q.data},d).onclick;el("button","جدولة",()=>{$("text").value=invText(v);go(3)},d);el("button","حذف",e=>{if(e.target.textContent=="حذف")return e.target.textContent="تأكيد الحذف";if(v.img&&dbx)store("readwrite").delete(v.img);S.inv.splice(i,1);put();invoices()},d)})}
 $("save").onclick=()=>{const v={sup:$("sup").value.trim(),num:$("num").value.trim(),date:$("date").value};v.buy=bought();v.ret=read("ret");v.bad=read("bad");
 if(!v.sup||!v.num||!v.date)return say("أكمل المورّد والرقم والتاريخ");if(!(v.buy.length+v.ret.length+v.bad.length))return say("أضف صنفاً واحداً على الأقل");
@@ -175,7 +193,7 @@ if(matchMedia("(display-mode: standalone)").matches)$("inst").hidden=true;
 $("inst").onclick=async()=>{if(ip){ip.prompt();ip=null;$("inst").hidden=true}else say("افتح رابط GitHub في Chrome ثم القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية»")};
 let scanId=null,ask=null,W={};try{W=JSON.parse(localStorage.getItem("wdsrv")||"{}")}catch(e){}
 $("srv").value=W.url||"";$("spw").value=W.pw||"";
-$("ssave").onclick=()=>{W={url:$("srv").value.trim(),pw:$("spw").value};try{localStorage.setItem("wdsrv",JSON.stringify(W));say("حُفظت الإعدادات")}catch(e){say("تعذّر الحفظ")}};
+$("ssave").onclick=()=>{W={url:$("srv").value.trim(),pw:$("spw").value};try{localStorage.setItem("wdsrv",JSON.stringify(W));$("sres").textContent="";say("حُفظت الإعدادات")}catch(e){say("تعذّر الحفظ")}};
 async function server(data){const r=await fetch(W.url,{method:"POST",headers:{"content-type":"application/json","x-app-password":W.pw},body:JSON.stringify({image:data.split(",")[1]})});if(!r.ok)throw new Error(r.status);return r.json()}
 for(const k in C)el("option",C[k],null,$("scat")).value=k;
 window.claude?.use("sample").then(a=>ask=a);
@@ -194,6 +212,12 @@ for(const o of items)addRow(k,{n:String(o.n||""),q:String(o.q||""),u:["كغم","
 if(!$("sup").value)$("sup").value=d.supplier||"";if(!$("num").value)$("num").value=d.number||"";if(/^\d{4}-\d\d-\d\d$/.test(d.date))$("date").value=d.date;
 $(k).parentNode.open=true;totals();const t=sum(items,"a");out(`أضيفت ${items.length} أصناف إلى ${C[k]}. راجعها مع الورقة ثم احفظ.`+(num(d.total)&&Math.abs(num(d.total)-t)>1?`\nتنبيه: مجموع الأسطر ${fmt(t)} والمكتوب ${fmt(num(d.total))}`:""))
 }catch(x){out(x.message=="401"?"كلمة السر غير صحيحة.":"لم تكتمل القراءة"+(x.message?" ("+x.message+")":"")+". حاول مرة أخرى أو أدخل الأصناف يدوياً.")}};
+document.querySelectorAll("#splash img,header img").forEach(i=>i.src=HL);
+$("today").textContent=new Date().toLocaleDateString("ar-IQ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+function theme(t){if(t)document.documentElement.dataset.theme=t;$("theme").textContent=dark()?"☀️":"🌙"}
+let th="";try{th=localStorage.getItem("wdtheme")}catch(e){}theme(th);
+$("theme").onclick=()=>{const t=dark()?"light":"dark";theme(t);try{localStorage.setItem("wdtheme",t)}catch(e){}};
 go(0);invoices();sheet();jobs();
 window.claude?.use("downloads").then(d=>dl=d);
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
