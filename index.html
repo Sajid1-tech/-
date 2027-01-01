@@ -84,7 +84,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 <div class="np"><button id="share" class="p">إرسال المحدد</button> <button id="dl">حفظ المحدد</button> <button id="sch">جدولة المحدد</button></div><div id="pics"></div></section>
 <section id="s2"><div class="np"><input id="title"><input id="rig"><label>التاريخ<input id="day" type="date"></label>
 <label>اللوگو<input id="logo" type="file" accept="image/*"></label>
-<input id="name" placeholder="الاسم"><input id="job" placeholder="الوظيفة"><label>بدء الشفت<input id="start" type="date"></label><button class="p" id="add">إضافة موظف</button>
+<input id="name" placeholder="الاسم"><input id="job" placeholder="الوظيفة"><label>بدء الدوام<input id="start" type="date"></label><button class="p" id="add">إضافة موظف</button>
 <button id="one" class="p">تجهيز يومي</button> <button id="week">تجهيز أسبوعي</button> <button id="two">تجهيز أسبوعين</button> <button id="all">تجهيز الشهر كامل</button> <button id="print" class="p">🖨️ طباعة</button> <button id="csv">حفظ CSV</button>
 <p>اضغط على أي خانة لتعديلها. لحذف موظف امسح اسمه.</p></div><div id="pages"></div></section>
 <section id="s3"><p>يظهر التذكير في موعده <b>والتطبيق مفتوح</b>، ثم تضغط إرسال وتختار الكروب بنفسك.</p>
@@ -97,7 +97,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 <div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,application/json"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 15</p></main>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 16</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
@@ -160,7 +160,7 @@ const dmy=d=>d?d.split("-").reverse().join("/"):"";
 if(!S.emp){S.emp=[];put()}
 let span=1;
 function page(date){const p=el("div","",null,$("pages"));p.className="sheet";p.style.setProperty("--rh",Math.max(9,Math.min(18,190/(S.emp.length||1)))+"mm");const hd=el("div","",null,p);hd.className="hd";el("img","",null,hd).src=S.logo||HL;el("div",[$("title").value,new Date(date+"T12:00").toLocaleDateString("ar-IQ",{weekday:"long"})+" "+date,$("rig").value].filter(Boolean).join("  |  "),null,hd);
-const t=el("table","",null,p),h=el("tr","",null,t);["تسلسل","الاسم","الوظيفة","التوقيع","بدء الشفت"].forEach(x=>el("th",x,null,h));
+const t=el("table","",null,p),h=el("tr","",null,t);["تسلسل","الاسم","الوظيفة","التوقيع","بدء الدوام"].forEach(x=>el("th",x,null,h));
 S.emp.forEach((e,i)=>{const r=el("tr","",null,t);el("td",i+1,null,r);for(const k of["name","job",null,"start"]){const c=el("td",k?e[k]||"":"",null,r);if(!k)continue;if(k!="name")c.className="y";c.contentEditable=true;c.onblur=()=>{const v=c.textContent.trim();if(v==e[k])return;e[k]=v;if(!e.name)S.emp.splice(i,1);put();setTimeout(sheet,200)}}});foot(p)}
 function foot(p){const f=el("div","",null,p);f.className="foot";el("div","عدد الموظفين: "+S.emp.length,null,f);}
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
