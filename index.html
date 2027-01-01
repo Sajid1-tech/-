@@ -71,6 +71,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 .sheet:not(.op) table td{height:var(--rh);font-size:18px}.sheet:not(.op) table th{height:12mm;font-size:17px}
 .sheet:not(.op) .foot{font-size:18px;margin-top:6mm}}
 .up{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.up b{grid-column:1/-1}.up label{background:var(--acc);color:var(--on);border-radius:8px;padding:10px 4px;text-align:center;cursor:pointer;font-size:13px}
+nav button:nth-child(7)::before{content:"📦"}#s6 label{display:block}#s6 select{width:100%;padding:8px;margin-bottom:6px}#s6 th{background:var(--acc);color:var(--on)}#s6 table{width:100%}@media print{#s6 .box:not(:has(table)){display:none}}
 </style></head><body>
 <div id="splash"><img alt="EDC">Daftari</div><header><img alt="EDC"><div><b>Daftari</b><small id="today"></small></div><button id="theme" aria-label="الوضع الليلي">🌙</button></header><nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
 <section id="s0"><div id="sum"></div>
@@ -85,7 +86,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 <section id="s2"><div class="np"><input id="title"><input id="rig"><label>التاريخ<input id="day" type="date"></label>
 <label>اللوگو<input id="logo" type="file" accept="image/*"></label>
 <input id="name" placeholder="الاسم"><input id="job" placeholder="الوظيفة"><label>بدء الدوام<input id="start" type="date"></label><button class="p" id="add">إضافة موظف</button>
-<button id="one" class="p">تجهيز يومي</button> <button id="week">تجهيز أسبوعي</button> <button id="two">تجهيز أسبوعين</button> <button id="all">تجهيز الشهر كامل</button> <button id="print" class="p">🖨️ طباعة</button> <button id="csv">حفظ CSV</button>
+<button id="one" class="p">تجهيز يومي</button> <button id="week">تجهيز أسبوعي</button> <button id="two">تجهيز أسبوعين</button> <button id="all">تجهيز الشهر كامل</button> <button id="print" class="p">🖨️ طباعة</button> <button id="pdfa" class="p">📄 تجهيز PDF</button> <button id="csv">حفظ CSV</button>
 <p>اضغط على أي خانة لتعديلها. لحذف موظف امسح اسمه.</p></div><div id="pages"></div></section>
 <section id="s3"><p>يظهر التذكير في موعده <b>والتطبيق مفتوح</b>، ثم تضغط إرسال وتختار الكروب بنفسك.</p>
 <input id="to" placeholder="الكروب أو الشخص"><input id="when" type="datetime-local"><textarea id="text" rows="3" placeholder="نص الرسالة"></textarea><button class="p" id="plan">جدولة</button><div id="jobs"></div></section>
@@ -94,10 +95,11 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 <input id="m1" inputmode="numeric" placeholder="عدد وجبات الفطور"><input id="m2" inputmode="numeric" placeholder="عدد وجبات الغداء"><input id="m3" inputmode="numeric" placeholder="عدد وجبات العشاء"><input id="m4" inputmode="numeric" placeholder="عدد وجبات منتصف الليل">
 <button class="p" id="dsave">حفظ</button> <a id="dwa" class="btn" target="_blank" rel="noopener">واتساب</a></div>
 <div class="box"><h3>التقرير الشهري</h3><input id="rm" type="month" class="np"><div id="rep"></div><button class="p np" onclick="window.print()">🖨️ طباعة التقرير</button></div>
-<div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,application/json"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
+<div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,.txt,application/json,text/plain"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 16</p></main>
+<section id="s6"></section>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 18</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
@@ -107,9 +109,9 @@ try{Object.assign(S,JSON.parse(localStorage.getItem("wd")||"{}"))}catch(e){}
 let tm;const say=t=>{$("msg").textContent=t;clearTimeout(tm);if(t)tm=setTimeout(()=>$("msg").textContent="",4000)};
 const put=()=>{try{localStorage.setItem("wd",JSON.stringify(S))}catch(e){say("تعذّر الحفظ على هذا الجهاز")}};
 const el=(tag,text,fn,par)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;par&&par.append(e);return e};
-const tabs=["الفواتير","الصور","الحضور","الجدولة","التقارير","العمليات"];
+const tabs=["الفواتير","الصور","الحضور","الجدولة","التقارير","العمليات","المخزن"];
 const nav=document.querySelector("nav");
-function go(n){document.querySelectorAll("section").forEach((s,i)=>s.classList.toggle("on",i==n));[...nav.children].forEach((b,i)=>b.classList.toggle("on",i==n));say("");if(n==4)monthly()}
+function go(n){document.querySelectorAll("section").forEach((s,i)=>s.classList.toggle("on",i==n));[...nav.children].forEach((b,i)=>b.classList.toggle("on",i==n));say("");if(n==4)monthly();if(n==6)wr()}
 tabs.forEach((t,i)=>el("button",t,()=>go(i),nav));
 const now=new Date(),local=new Date(now-now.getTimezoneOffset()*6e4).toISOString();
 $("date").value=local.slice(0,10);
@@ -232,6 +234,53 @@ el("button","إضافة الصور",async ev=>{if(!dbx)return say("التخزي�
 if(sel.value){$("od").value=day.value}await done();load();go(sel.value?5:1);say(`تمت إضافة ${n} صور`)},box).className="p";
 el("button","إلغاء",done,box)}
 shared().catch(()=>say("تعذّر استلام الصور المشاركة"));
+const CAT=["مواد جافة","لحوم مجمدة","لحوم طازجة","خضروات وفواكه","ماء وخبز","منظفات وكيمياويات","مواد سلامة","أخرى"],UN=["كغم","قطعة","كارتون","لتر"];
+const CK=["الأرضيات والرفوف نظيفة","المواد مرفوعة عن الأرض 15 سم على الأقل","المنظفات والكيمياويات معزولة عن الغذاء","اللحوم النيئة في أسفل الثلاجة ومغطاة","لا توجد حشرات أو قوارض","طفاية الحريق صالحة ومكانها واضح","الممرات ومخرج الطوارئ غير مسدودة","القديم في الأمام (الأقرب انتهاءً يُصرف أولاً)"];
+const wh=()=>S.wh||(S.wh={items:[],log:[],chk:{}});
+const td=()=>iso(new Date()),qty=i=>Math.round(i.lots.reduce((a,l)=>a+l.q,0)*1000)/1000;
+const days=d=>Math.round((new Date(d)-new Date(td()))/864e5);
+const pick=(list,par)=>{const s=el("select","",null,par);list.forEach(x=>el("option",x,null,s));return s};
+const fld=(t,type,par)=>{const i=el("input","",null,el("label",t,null,par));i.type=type;if(type=="text")i.inputMode="text";return i};
+const card=t=>{const b=el("div","",null,$("s6"));b.className="box";el("h3",t,null,b);return b};
+function stockIn(name,cat,unit,q,exp,min,loc,date){let it=wh().items.find(x=>x.n==name&&x.u==unit);if(!it)wh().items.push(it={n:name,c:cat,u:unit,min:0,loc:"",lots:[]});if(min)it.min=min;if(loc)it.loc=loc;it.lots.push({q,exp});wh().log.push({d:date,t:"in",n:name,u:unit,q})}
+function stockOut(it,q,type,who){let left=q;const lots=it.lots.slice().sort((a,b)=>(a.exp||"9999").localeCompare(b.exp||"9999"));for(const l of lots){if(type=="out"&&l.exp&&l.exp<td())continue;const x=Math.min(l.q,left);l.q-=x;left-=x;if(left<=1e-9)break}it.lots=it.lots.filter(l=>l.q>1e-9);wh().log.push({d:td(),t:type,n:it.n,u:it.u,q:q-left,who})}
+const usable=i=>i.lots.filter(l=>!l.exp||l.exp>=td()).reduce((a,l)=>a+l.q,0);
+function wr(){const root=$("s6");root.textContent="";const W=wh();
+const al=card("التنبيهات");al.classList.add("np");let c=0;for(const i of W.items){if(qty(i)<=i.min){el("div",`🔻 ${i.n}: الرصيد ${qty(i)} ${i.u}، يحتاج طلب`,null,al);c++}for(const l of i.lots)if(l.exp&&days(l.exp)<=30){el("div",days(l.exp)<0?`⛔ ${i.n}: ${fmt(l.q)} منتهي الصلاحية، لا يُصرف`:`⏳ ${i.n}: ${fmt(l.q)} ينتهي خلال ${days(l.exp)} يوم`,null,al);c++}}if(!c)el("div","لا توجد تنبيهات",null,al);
+expCard();
+const a=card("استلام مادة");a.classList.add("np");const n=fld("المادة","text",a),cat=pick(CAT,a),u=pick(UN,a),q=fld("الكمية","text",a),ex=fld("تاريخ الانتهاء","date",a),mn=fld("الحد الأدنى للطلب","text",a),lc=fld("مكان الخزن (رف / مجمدة)","text",a);
+el("button","إضافة للمخزن",()=>{if(!n.value.trim()||!(num(q.value)>0))return say("أدخل المادة والكمية");stockIn(n.value.trim(),cat.value,u.value,num(q.value),ex.value,num(mn.value),lc.value.trim(),td());put();expWarn();wr();say("تم الاستلام")},a).className="p";
+const inv=S.inv.filter(v=>v.buy&&v.buy.length&&!v.stocked);if(inv.length){const s=el("select","",null,a);inv.forEach((v,k)=>el("option",`${v.sup} | ${v.num} | ${v.date}`,null,s).value=k);el("button","استلام كل أصناف هذه الفاتورة",()=>{const v=inv[s.value],map={dry:0,frz:1,fre:2,veg:3,brd:4,wtr:4,cln:5};let k=0;for(const o of v.buy)if(num(o.q)>0){const g=o.u=="غم";stockIn(o.n,CAT[map[o.k]??7],g?"كغم":o.u||"كغم",num(o.q)*(g?.001:1),"",0,"",td());k++}if(!k)return say("لا توجد كميات في الفاتورة");v.stocked=true;put();wr();say(`تم استلام ${k} أصناف. الأصناف بلا كمية لم تُضف`)},a)}
+const o=card("صرف / إتلاف");o.classList.add("np");if(W.items.length){const s=el("select","",null,o);W.items.forEach((i,k)=>el("option",`${i.n} (${qty(i)} ${i.u})`,null,s).value=k);const oq=fld("الكمية","text",o),who=fld("المستلم أو سبب الإتلاف","text",o);
+const go2=t=>{const i=W.items[s.value],v=num(oq.value),have=t=="out"?usable(i):qty(i);if(!(v>0)||v>have+1e-9)return say(`المتاح ${fmt(have)} ${i.u}`);if(!who.value.trim())return say("اكتب المستلم أو السبب");stockOut(i,v,t,who.value.trim());put();expWarn();wr();say("تم")};
+el("button","صرف",()=>go2("out"),o).className="p";el("button","إتلاف",()=>go2("bad"),o)}
+const st=card("جرد المخزن — "+dmy(td()));const t=el("table","",null,el("div","",null,st));t.parentNode.className="wrap";const row=(v,tag)=>{const r=el("tr","",null,t);v.forEach(x=>el(tag||"td",x,null,r));return r};row(["المادة","الرصيد","المكان","أقرب انتهاء"],"th");
+for(const g of CAT){const l=W.items.filter(i=>i.c==g);if(!l.length)continue;el("th",g,null,el("tr","",null,t)).colSpan=4;l.forEach(i=>row([i.n,qty(i)+" "+i.u,i.loc,dmy(i.lots.map(x=>x.exp).filter(Boolean).sort()[0])]))}
+el("button","🖨️ طباعة الجرد",()=>window.print(),st).className="np";
+const m=td().slice(0,7),rp=card("استهلاك هذا الشهر"),sumq={};for(const x of W.log)if(x.d.startsWith(m)&&x.t!="in"){const k=x.n+" ("+x.u+")";(sumq[k]=sumq[k]||{out:0,bad:0})[x.t]+=x.q}for(const[k,v]of Object.entries(sumq))el("div",`${k}: صرف ${fmt(v.out)} | تلف ${fmt(v.bad)}`,null,rp);
+const h=card("فحص النظافة والسلامة اليومي"),d=W.chk[td()]||{ok:[],f:"",z:""};const boxes=CK.map((x,k)=>{const l=el("label","",null,h);l.style.display="block";const b=el("input","",null,l);b.type="checkbox";b.style.width="auto";b.checked=d.ok.includes(k);l.append(" "+x);return b});
+const f=fld("حرارة الثلاجة °م (0 إلى 5)","text",h),z=fld("حرارة المجمدة °م (-18 أو أقل)","text",h);f.value=d.f;z.value=d.z;
+const temp=v=>Number(String(v).replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace("٫",".").replace("−","-"));
+el("button","حفظ الفحص",()=>{W.chk[td()]={ok:boxes.flatMap((b,k)=>b.checked?[k]:[]),f:f.value.trim(),z:z.value.trim()};put();const bad=[];if(f.value&&!(temp(f.value)>=0&&temp(f.value)<=5))bad.push("الثلاجة");if(z.value&&!(temp(z.value)<=-18))bad.push("المجمدة");say(bad.length?"⚠️ حرارة "+bad.join(" و")+" خارج الحد، أبلغ المسؤول":"تم حفظ الفحص")},h).className="p np"}
+async function backup(){const name=`daftari-backup-${td()}.txt`,file=new File([JSON.stringify({app:"wd",S,pics})],name,{type:"text/plain"});try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else await save(name,file);S.bkAt=td();put();remind()}catch(e){if(e.name!="AbortError")say("لم يتم النسخ")}}
+function remind(){$("rem")?.remove();if(!(S.inv.length||S.emp.length)||(S.bkAt&&days(S.bkAt)>-7))return;const b=el("div","",null);b.id="rem";b.className="box np";document.querySelector("main").prepend(b);el("div",S.bkAt?"مضى أسبوع على آخر نسخة احتياطية":"لم تأخذ نسخة احتياطية بعد",null,b);el("button","💾 انسخ الآن (واتساب / Drive)",backup,b).className="p"}
+async function attPdf(){if(!window.jspdf)return say("تعذّر تحميل أداة PDF، تحقق من الإنترنت");const d=$("day").value;if(!d||!S.emp.length)return say("أضف التاريخ والموظفين");say("جارٍ التجهيز...");
+const[y,mo,dd]=d.split("-").map(Number),mon=span=="m",count=mon?new Date(y,mo,0).getDate():span,doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),logo=await small(S.logo||HL);
+const W=1240,H=1754,cols=[["تسلسل",.09],["الاسم",.33],["الوظيفة",.2],["التوقيع",.21],["بدء الدوام",.17]],per=25;let first=true;
+for(let n=0;n<count;n++){const date=iso(new Date(y,mo-1,(mon?1:dd)+n,12));for(let p=0;p<S.emp.length;p+=per){const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.direction="rtl";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#fff";g.fillRect(0,0,W,H);
+const k=Math.min(500/logo.width,180/logo.height);g.drawImage(logo,(W-logo.width*k)/2,50,logo.width*k,logo.height*k);
+g.fillStyle="#14213d";g.fillRect(50,250,W-100,80);g.fillStyle="#fff";g.font="bold 34px sans-serif";g.fillText([$("title").value,new Date(date+"T12:00").toLocaleDateString("ar-IQ",{weekday:"long"})+" "+dmy(date),$("rig").value].join("  |  "),W/2,290,W-130);
+const rows=S.emp.slice(p,p+per),rh=Math.min(100,1270/rows.length);
+const line=(vals,top,h,head)=>{let x=W-50;vals.forEach((v,j)=>{const w=(W-100)*cols[j][1];x-=w;g.fillStyle=head?"#14213d":"#fff";g.fillRect(x,top,w,h);g.strokeStyle="#667";g.strokeRect(x,top,w,h);g.fillStyle=head?"#fff":"#000";g.font="bold 28px sans-serif";g.fillText(v,x+w/2,top+h/2,w-12)})};
+line(cols.map(x=>x[0]),345,70,true);rows.forEach((e,i)=>line([p+i+1,e.name,e.job||"","",e.start||""],415+i*rh,rh));g.fillStyle="#000";g.fillText("عدد الموظفين: "+S.emp.length,W-200,1715);
+if(!first)doc.addPage();first=false;doc.addImage(c.toDataURL("image/jpeg",.85),"JPEG",0,0,210,297)}}
+const file=new File([doc.output("blob")],`attendance-${d}.pdf`,{type:"application/pdf"});say("");$("send")?.remove();const b=el("button","📤 إرسال ملف PDF (واتساب)",async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else await save(file.name,file)}catch(e){if(e.name!="AbortError")say("لم يتم الإرسال")}},null);b.id="send";b.className="p";$("pdfa").after(b)}
+$("pdfa").onclick=()=>attPdf().catch(()=>say("لم يكتمل ملف PDF"));$("day").addEventListener("change",()=>$("send")?.remove());
+$("bk").onclick=backup;remind();
+function expCard(){const W=wh();if(!W.items.length)return;const b=card("تواريخ الانتهاء لكل دفعة");b.classList.add("np");const d=el("details","",null,b);el("summary","عرض وتعديل التواريخ",null,d);
+for(const i of W.items)for(const l of i.lots){const x=fld(`${i.n} — ${fmt(l.q)} ${i.u}`,"date",d);x.value=l.exp||"";x.onchange=()=>{l.exp=x.value;put();expWarn();wr();say("تم حفظ تاريخ الانتهاء")}}}
+function expWarn(){$("expw")?.remove();let old=0,soon=0;for(const i of wh().items)for(const l of i.lots)if(l.exp){const n=days(l.exp);if(n<0)old++;else if(n<=30)soon++}if(!old&&!soon)return;const b=el("div","",null);b.id="expw";b.className="box np";document.querySelector("main").prepend(b);el("div",`⚠️ المخزن: ${old} دفعة منتهية الصلاحية، و${soon} تنتهي خلال 30 يوماً`,null,b);el("button","عرض المخزن",()=>go(6),b).className="p"}
+expWarn();document.addEventListener("visibilitychange",expWarn);
 let ip=null;const solo=matchMedia("(display-mode: standalone)").matches;
 const flag=v=>{try{if(v===undefined)return localStorage.getItem("wdinst");v?localStorage.setItem("wdinst","1"):localStorage.removeItem("wdinst")}catch(e){}};
 $("inst").hidden=solo||!!flag();
