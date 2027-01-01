@@ -67,6 +67,9 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 .sheet:not(.op) td:nth-child(2){white-space:nowrap;text-overflow:ellipsis}
 .sheet:not(.op) .hd div{font-size:18px}.sheet:not(.op) .foot{font-size:15px}
 @media print{html,body,main{width:100%;max-width:none;margin:0;padding:0}.sheet:not(.op){width:100%;margin:0;overflow:visible}.sheet:not(.op) table{min-width:0}.sheet:not(.op) tr{break-inside:avoid}}
+@media print{.sheet:not(.op) .hd img{height:32mm;max-height:32mm}.sheet:not(.op) .hd div{font-size:21px;padding:10px}
+.sheet:not(.op) table td{height:var(--rh);font-size:18px}.sheet:not(.op) table th{height:12mm;font-size:17px}
+.sheet:not(.op) .foot{font-size:18px;margin-top:6mm}}
 </style></head><body>
 <div id="splash"><img alt="EDC">Daftari</div><header><img alt="EDC"><div><b>Daftari</b><small id="today"></small></div><button id="theme" aria-label="الوضع الليلي">🌙</button></header><nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
 <section id="s0"><div id="sum"></div>
@@ -93,7 +96,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 <div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,application/json"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 10</p></main>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 11</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
@@ -155,7 +158,7 @@ $("sch").onclick=()=>{const r=chosen();if(!r.length)return;$("text").value="إر
 const dmy=d=>d?d.split("-").reverse().join("/"):"";
 if(!S.emp){S.emp=[];put()}
 let span=1;
-function page(date){const p=el("div","",null,$("pages"));p.className="sheet";const hd=el("div","",null,p);hd.className="hd";el("img","",null,hd).src=S.logo||HL;el("div",[$("title").value,new Date(date+"T12:00").toLocaleDateString("ar-IQ",{weekday:"long"})+" "+date,$("rig").value].filter(Boolean).join("  |  "),null,hd);
+function page(date){const p=el("div","",null,$("pages"));p.className="sheet";p.style.setProperty("--rh",Math.max(9,Math.min(18,190/(S.emp.length||1)))+"mm");const hd=el("div","",null,p);hd.className="hd";el("img","",null,hd).src=S.logo||HL;el("div",[$("title").value,new Date(date+"T12:00").toLocaleDateString("ar-IQ",{weekday:"long"})+" "+date,$("rig").value].filter(Boolean).join("  |  "),null,hd);
 const t=el("table","",null,p),h=el("tr","",null,t);["تسلسل","الاسم","الوظيفة","التوقيع","بدء الشفت"].forEach(x=>el("th",x,null,h));
 S.emp.forEach((e,i)=>{const r=el("tr","",null,t);el("td",i+1,null,r);for(const k of["name","job",null,"start"]){const c=el("td",k=="start"?dmy(date):k?e[k]:"",null,r);if(k=="start"){c.className="y";continue}if(!k)continue;if(k!="name")c.className="y";c.contentEditable=true;c.onblur=()=>{const v=c.textContent.trim();if(v==e[k])return;e[k]=v;if(!e.name)S.emp.splice(i,1);put();setTimeout(sheet,200)}}});foot(p)}
 function foot(p){const f=el("div","",null,p);f.className="foot";el("div","عدد الموظفين: "+S.emp.length,null,f);}
