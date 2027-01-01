@@ -70,6 +70,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 @media print{.sheet:not(.op) .hd img{height:32mm;max-height:32mm}.sheet:not(.op) .hd div{font-size:21px;padding:10px}
 .sheet:not(.op) table td{height:var(--rh);font-size:18px}.sheet:not(.op) table th{height:12mm;font-size:17px}
 .sheet:not(.op) .foot{font-size:18px;margin-top:6mm}}
+.up{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.up b{grid-column:1/-1}.up label{background:var(--acc);color:var(--on);border-radius:8px;padding:10px 4px;text-align:center;cursor:pointer;font-size:13px}
 </style></head><body>
 <div id="splash"><img alt="EDC">Daftari</div><header><img alt="EDC"><div><b>Daftari</b><small id="today"></small></div><button id="theme" aria-label="الوضع الليلي">🌙</button></header><nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
 <section id="s0"><div id="sum"></div>
@@ -96,7 +97,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 <div class="box np"><h3>النسخة الاحتياطية</h3><button class="p" id="bk">حفظ نسخة</button><label>استرجاع من ملف<input id="rs" type="file" accept=".json,application/json"></label><button id="rsgo" hidden>تأكيد: استبدال البيانات الحالية</button></div></section>
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 11</p></main>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 13</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
@@ -198,7 +199,9 @@ const HB="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQ
 const SEC=[["bf","Breakfast"],["lu","Lunch"],["di","Dinner"],["mn","Midnight"],["cn","Chinese Meals of The Day"],["hk","Housekeeping"],["fr","Managers Office Fridge"],["cl","Daily Cleaning Activities"],["wa","Water supply"],["sw","Sewage Suction Truck"],["gb","Garbage collection"]];
 const of=k=>pics.filter(p=>p.rep==$("od").value&&p.sec==k);
 const small=async(src)=>{const i=new Image();i.src=src;await i.decode();return i};
-for(const[k,t]of SEC){const l=el("label",t,null,$("ups")),i=el("input","",null,l);i.type="file";i.accept="image/*";i.multiple=true;i.onchange=async()=>{if(!dbx)return say("التخزين غير متاح");const day=$("od").value;for(const f of i.files){const b=await createImageBitmap(f),r=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*r;c.height=b.height*r;c.getContext("2d").drawImage(b,0,0,c.width,c.height);store("readwrite").add({rep:day,sec:k,data:c.toDataURL("image/jpeg",.75)}).onsuccess=load}i.value=""}}
+for(const[k,t]of SEC){const box=el("div","",null,$("ups"));box.className="up";el("b",t,null,box);
+for(const[cap,acc]of[["🖼️ الاستوديو","image/*"],["📁 الملفات / واتساب",""]]){const l=el("label",cap,null,box),i=el("input","",null,l);i.type="file";if(acc)i.accept=acc;i.multiple=true;i.hidden=true;
+i.onchange=async()=>{if(!dbx)return say("التخزين غير متاح");const day=$("od").value;let n=0,bad=0;for(const f of i.files){try{const b=await createImageBitmap(f),r=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*r;c.height=b.height*r;c.getContext("2d").drawImage(b,0,0,c.width,c.height);store("readwrite").add({rep:day,sec:k,data:c.toDataURL("image/jpeg",.75)}).onsuccess=load;n++}catch(x){bad++}}i.value="";say(`${t}: أضيفت ${n} صور`+(bad?`، وتعذّرت ${bad} (ليست صوراً)`:""))}}}
 function layout(){const P=[];let p;const page=()=>P.push(p=[]),text=(t,x,y,w,h,g,sz=12,c="14213D",b)=>p.push({t,x,y,w,h,g,sz,c,b}),bar=(t,y)=>{text((S.tt||{})[t]||t,.3,y,7.9,.38,"14213D",13,"FFFFFF");p[p.length-1].key=t;text("",.3,y+.38,7.9,.04,"E8951C")};
 const grid=(list,y,H,cols)=>{const w=7.9/cols,h=Math.min(H/Math.ceil(list.length/cols),w*1.35);list.forEach((q,i)=>p.push({q,x:.3+i%cols*w,y:y+Math.floor(i/cols)*h,w:w-.05,h:h-.05}))};
 const chunks=a=>Array.from({length:Math.ceil(a.length/12)},(_,i)=>a.slice(i*12,i*12+12)),cols=n=>n<5?2:n<10?3:4,v=k=>$(k).value;
@@ -220,6 +223,15 @@ const OD={site:"",boss:"",chef:"",by:""};
 for(const k in OD){const i=$("o_"+k);i.value=(S.op||{})[k]??OD[k];i.onchange=()=>{(S.op=S.op||{})[k]=i.value;put();op()}}
 $("od").value=local.slice(0,10);$("od").onchange=op;op();
 $("cam2").onchange=$("cam").onchange;
+async function shared(){if(!window.caches)return;const c=await caches.open("wd-share"),keys=await c.keys();if(!keys.length)return;
+const box=el("div","",null);box.className="box np";document.querySelector("main").prepend(box);el("h3",`وصلت ${keys.length} صور بالمشاركة`,null,box);
+const sel=el("select","",null,el("label","القسم ",null,box));for(const[k,t]of SEC)el("option",t,null,sel).value=k;el("option","قسم الصور العام",null,sel).value="";
+const day=el("input","",null,el("label","التاريخ",null,box));day.type="date";day.value=iso(new Date());
+const done=async()=>{for(const q of keys)await c.delete(q);box.remove();history.replaceState(null,"","./")};
+el("button","إضافة الصور",async ev=>{if(!dbx)return say("التخزين غير متاح، أعد المحاولة");ev.target.disabled=true;let n=0;for(const q of keys){try{const b=await createImageBitmap(await(await c.match(q)).blob()),k=Math.min(1,1280/Math.max(b.width,b.height)),v=document.createElement("canvas");v.width=b.width*k;v.height=b.height*k;v.getContext("2d").drawImage(b,0,0,v.width,v.height);const data=v.toDataURL("image/jpeg",.8),sec=sel.value;await new Promise((ok,no)=>{const rq=store("readwrite").add(sec?{rep:day.value,sec,data}:{at:dmy(day.value),data});rq.onsuccess=ok;rq.onerror=no});n++}catch(x){}}
+if(sel.value){$("od").value=day.value}await done();load();go(sel.value?5:1);say(`تمت إضافة ${n} صور`)},box).className="p";
+el("button","إلغاء",done,box)}
+shared().catch(()=>say("تعذّر استلام الصور المشاركة"));
 let ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("inst").hidden=matchMedia("(display-mode: standalone)").matches});addEventListener("appinstalled",()=>$("inst").hidden=true);
 if(matchMedia("(display-mode: standalone)").matches)$("inst").hidden=true;
 $("inst").onclick=async()=>{if(ip){ip.prompt();ip=null;$("inst").hidden=true}else say("افتح رابط GitHub في Chrome ثم القائمة ⋮ ثم «إضافة إلى الشاشة الرئيسية»")};
