@@ -74,6 +74,7 @@ details:has(#veg){--c:#3f8f46}details:has(#frz){--c:#3b82c4}details:has(#fre){--
 nav button:nth-child(7)::before{content:"📦"}#s6 label{display:block}#s6 select{width:100%;padding:8px;margin-bottom:6px}#s6 th{background:var(--acc);color:var(--on)}#s6 table{width:100%}@media print{#s6 .box:not(:has(table)){display:none}}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm;margin:8px 0}.stk{background:#fff;color:#000;border:1px solid #000;border-radius:2mm;height:33mm;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;font-size:10px;text-align:center}.stk img{height:9mm;max-width:90%;object-fit:contain}.stk b{font-size:13px}.stk strong{font-size:12px}
 @media print{body.pst main>*:not(#stk){display:none!important}body.pst .pg{margin:0;break-after:page}body.pst .pg:last-child{break-after:auto}body:not(.pst) #stk{display:none}.stk{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.stk b{padding:0 2px;font-size:12px}#s6 .wk th,#s6 .wk td{min-width:34px;font-size:11px;padding:3px}#s6 .wk td:first-child{min-width:90px}@media print{body.wkp #s6 .box:not(.wk),body.wkp main>.box{display:none!important}body:not(.wkp) #s6 .box.wk{display:none!important}body.wkp #s6 .wk .wrap{overflow:visible}}
 </style></head><body>
 <div id="splash"><img alt="EDC">Daftari</div><header><img alt="EDC"><div><b>Daftari</b><small id="today"></small></div><button id="theme" aria-label="الوضع الليلي">🌙</button></header><nav></nav><main><button id="inst" class="p" hidden>⬇ تثبيت التطبيق</button><div id="msg" role="status"></div><div id="due"></div>
 <section id="s0"><div id="sum"></div>
@@ -101,7 +102,7 @@ nav button:nth-child(7)::before{content:"📦"}#s6 label{display:block}#s6 selec
 <section id="s5"><div class="np"><input id="o_site" placeholder="WellSite"><input id="od" type="date"><input id="o_boss" placeholder="Camp Boss"><input id="o_chef" placeholder="Chef"><input id="o_by" placeholder="Approved By">
 <div id="ups"></div><label>تغيير صورة الترويسة<input id="hb" type="file" accept="image/*"></label><label>تغيير اللوگو<input id="hl" type="file" accept="image/*"></label><button class="p" id="ppt">حفظ PowerPoint</button> <button class="p" id="pdf">حفظ PDF</button><p>اضغط على أي عنوان في المعاينة لتعديله.</p></div><div id="opv"></div></section>
 <section id="s6"></section><div id="stk"></div>
-<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 19</p></main>
+<p class="np" style="text-align:center;font-size:12px;opacity:.7">الإصدار 20</p></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
@@ -113,7 +114,7 @@ const put=()=>{try{localStorage.setItem("wd",JSON.stringify(S))}catch(e){say("ت
 const el=(tag,text,fn,par)=>{const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;par&&par.append(e);return e};
 const tabs=["الفواتير","الصور","الحضور","الجدولة","التقارير","العمليات","المخزن"];
 const nav=document.querySelector("nav");
-function go(n){document.body.classList.remove("pst");if(n!=6&&document.getElementById("stk"))document.getElementById("stk").textContent="";document.querySelectorAll("section").forEach((s,i)=>s.classList.toggle("on",i==n));[...nav.children].forEach((b,i)=>b.classList.toggle("on",i==n));say("");if(n==4)monthly();if(n==6)wr()}
+function go(n){document.body.classList.remove("pst","wkp");if(n!=6&&document.getElementById("stk"))document.getElementById("stk").textContent="";document.querySelectorAll("section").forEach((s,i)=>s.classList.toggle("on",i==n));[...nav.children].forEach((b,i)=>b.classList.toggle("on",i==n));say("");if(n==4)monthly();if(n==6)wr()}
 tabs.forEach((t,i)=>el("button",t,()=>go(i),nav));
 const now=new Date(),local=new Date(now-now.getTimezoneOffset()*6e4).toISOString();
 $("date").value=local.slice(0,10);
@@ -245,7 +246,7 @@ const pick=(list,par)=>{const s=el("select","",null,par);list.forEach(x=>el("opt
 const fld=(t,type,par)=>{const i=el("input","",null,el("label",t,null,par));i.type=type;if(type=="text")i.inputMode="text";return i};
 const card=t=>{const b=el("div","",null,$("s6"));b.className="box";el("h3",t,null,b);return b};
 function stockIn(name,cat,unit,q,exp,min,loc,date){let it=wh().items.find(x=>x.n==name&&x.u==unit);if(!it)wh().items.push(it={n:name,c:cat,u:unit,min:0,loc:"",lots:[]});if(min)it.min=min;if(loc)it.loc=loc;it.lots.push({q,exp});wh().log.push({d:date,t:"in",n:name,u:unit,q})}
-function stockOut(it,q,type,who){let left=q;const lots=it.lots.slice().sort((a,b)=>(a.exp||"9999").localeCompare(b.exp||"9999"));for(const l of lots){if(type=="out"&&l.exp&&l.exp<td())continue;const x=Math.min(l.q,left);l.q-=x;left-=x;if(left<=1e-9)break}it.lots=it.lots.filter(l=>l.q>1e-9);wh().log.push({d:td(),t:type,n:it.n,u:it.u,q:q-left,who})}
+function stockOut(it,q,type,who,date){let left=q;const lots=it.lots.slice().sort((a,b)=>(a.exp||"9999").localeCompare(b.exp||"9999"));for(const l of lots){if(type=="out"&&l.exp&&l.exp<td())continue;const x=Math.min(l.q,left);l.q-=x;left-=x;if(left<=1e-9)break}it.lots=it.lots.filter(l=>l.q>1e-9);wh().log.push({d:date||td(),t:type,n:it.n,u:it.u,q:q-left,who})}
 const usable=i=>i.lots.filter(l=>!l.exp||l.exp>=td()).reduce((a,l)=>a+l.q,0);
 function wr(){const root=$("s6");root.textContent="";const W=wh();numbering();
 const al=card("التنبيهات");al.classList.add("np");let c=0;for(const i of W.items){if(qty(i)<=i.min){el("div",`🔻 ${i.n}: الرصيد ${qty(i)} ${i.u}، يحتاج طلب`,null,al);c++}for(const l of i.lots)if(l.exp&&days(l.exp)<=30){el("div",days(l.exp)<0?`⛔ ${i.n}: ${fmt(l.q)} منتهي الصلاحية، لا يُصرف`:`⏳ ${i.n}: ${fmt(l.q)} ينتهي خلال ${days(l.exp)} يوم`,null,al);c++}}if(!c)el("div","لا توجد تنبيهات",null,al);
@@ -253,12 +254,13 @@ expCard();stickerCard();
 const a=card("استلام مادة");a.classList.add("np");const n=fld("المادة","text",a),cat=pick(CAT,a),u=pick(UN,a),q=fld("الكمية","text",a),ex=fld("تاريخ الانتهاء","date",a),mn=fld("الحد الأدنى للطلب","text",a),lc=fld("مكان الخزن (رف / مجمدة)","text",a);
 el("button","إضافة للمخزن",()=>{if(!n.value.trim()||!(num(q.value)>0))return say("أدخل المادة والكمية");stockIn(n.value.trim(),cat.value,u.value,num(q.value),ex.value,num(mn.value),lc.value.trim(),td());put();expWarn();wr();say("تم الاستلام")},a).className="p";
 const inv=S.inv.filter(v=>v.buy&&v.buy.length&&!v.stocked);if(inv.length){const s=el("select","",null,a);inv.forEach((v,k)=>el("option",`${v.sup} | ${v.num} | ${v.date}`,null,s).value=k);el("button","استلام كل أصناف هذه الفاتورة",()=>{const v=inv[s.value],map={dry:0,frz:1,fre:2,veg:3,brd:4,wtr:4,cln:5};let k=0;for(const o of v.buy)if(num(o.q)>0){const g=o.u=="غم";stockIn(o.n,CAT[map[o.k]??7],g?"كغم":o.u||"كغم",num(o.q)*(g?.001:1),"",0,"",td());k++}if(!k)return say("لا توجد كميات في الفاتورة");v.stocked=true;put();wr();say(`تم استلام ${k} أصناف. الأصناف بلا كمية لم تُضف`)},a)}
-const o=card("صرف / إتلاف");o.classList.add("np");if(W.items.length){const s=el("select","",null,o);W.items.forEach((i,k)=>el("option",`${i.n} (${qty(i)} ${i.u})`,null,s).value=k);const oq=fld("الكمية","text",o),who=fld("المستلم أو سبب الإتلاف","text",o);
-const go2=t=>{const i=W.items[s.value],v=num(oq.value),have=t=="out"?usable(i):qty(i);if(!(v>0)||v>have+1e-9)return say(`المتاح ${fmt(have)} ${i.u}`);if(!who.value.trim())return say("اكتب المستلم أو السبب");stockOut(i,v,t,who.value.trim());put();expWarn();wr();say("تم")};
+const o=card("صرف / إتلاف");o.classList.add("np");if(W.items.length){const s=el("select","",null,o);W.items.forEach((i,k)=>el("option",`${i.n} (${qty(i)} ${i.u})`,null,s).value=k);const oq=fld("الكمية","text",o),who=fld("المستلم أو سبب الإتلاف","text",o),od2=fld("تاريخ الصرف","date",o);od2.value=td();
+const go2=t=>{const i=W.items[s.value],v=num(oq.value),have=t=="out"?usable(i):qty(i);if(!(v>0)||v>have+1e-9)return say(`المتاح ${fmt(have)} ${i.u}`);if(t=="bad"&&!who.value.trim())return say("اكتب سبب الإتلاف");if(!od2.value||od2.value>td())return say("اختر تاريخاً صحيحاً");stockOut(i,v,t,who.value.trim()||"المطبخ",od2.value);put();expWarn();wr();say("تم")};
 el("button","صرف",()=>go2("out"),o).className="p";el("button","إتلاف",()=>go2("bad"),o)}
 const st=card("جرد المخزن — "+dmy(td()));const t=el("table","",null,el("div","",null,st));t.parentNode.className="wrap";const row=(v,tag)=>{const r=el("tr","",null,t);v.forEach(x=>el(tag||"td",x,null,r));return r};row(["المادة","الرصيد","المكان","أقرب انتهاء"],"th");
-for(const g of CAT){const l=W.items.filter(i=>i.c==g);if(!l.length)continue;el("th",g,null,el("tr","",null,t)).colSpan=4;l.forEach(i=>row([(i.no||"")+" - "+i.n,qty(i)+" "+i.u,i.loc,dmy(i.lots.map(x=>x.exp).filter(Boolean).sort()[0])]))}
-el("button","🖨️ طباعة الجرد",()=>{document.body.classList.remove("pst");window.print()},st).className="np";
+for(const g of CAT){const l=W.items.filter(i=>i.c==g);if(!l.length)continue;el("th",g,null,el("tr","",null,t)).colSpan=4;l.forEach(i=>row([(i.no||"")+" - "+full(i),qty(i)+" "+i.u,i.loc,dmy(i.lots.map(x=>x.exp).filter(Boolean).sort()[0])]))}
+el("button","🖨️ طباعة الجرد",()=>{document.body.classList.remove("pst","wkp");window.print()},st).className="np";
+weekCard();
 const m=td().slice(0,7),rp=card("استهلاك هذا الشهر"),sumq={};for(const x of W.log)if(x.d.startsWith(m)&&x.t!="in"){const k=x.n+" ("+x.u+")";(sumq[k]=sumq[k]||{out:0,bad:0})[x.t]+=x.q}for(const[k,v]of Object.entries(sumq))el("div",`${k}: صرف ${fmt(v.out)} | تلف ${fmt(v.bad)}`,null,rp);
 const h=card("فحص النظافة والسلامة اليومي"),d=W.chk[td()]||{ok:[],f:"",z:""};const boxes=CK.map((x,k)=>{const l=el("label","",null,h);l.style.display="block";const b=el("input","",null,l);b.type="checkbox";b.style.width="auto";b.checked=d.ok.includes(k);l.append(" "+x);return b});
 const f=fld("حرارة الثلاجة °م (0 إلى 5)","text",h),z=fld("حرارة المجمدة °م (-18 أو أقل)","text",h);f.value=d.f;z.value=d.z;
@@ -284,11 +286,29 @@ for(const i of W.items)for(const l of i.lots){const x=fld(`${i.n} — ${fmt(l.q)
 function expWarn(){$("expw")?.remove();let old=0,soon=0;for(const i of wh().items)for(const l of i.lots)if(l.exp){const n=days(l.exp);if(n<0)old++;else if(n<=30)soon++}if(!old&&!soon)return;const b=el("div","",null);b.id="expw";b.className="box np";document.querySelector("main").prepend(b);el("div",`⚠️ المخزن: ${old} دفعة منتهية الصلاحية، و${soon} تنتهي خلال 30 يوماً`,null,b);el("button","عرض المخزن",()=>go(6),b).className="p"}
 expWarn();document.addEventListener("visibilitychange",expWarn);
 function numbering(){let m=Math.max(0,...wh().items.map(i=>i.no||0)),ch=false;for(const i of wh().items)if(!i.no&&m<1000){i.no=++m;ch=true}if(ch)put()}
-function stickerCard(){const W=wh();if(!W.items.length)return;const b=card("ستيكرات المواد");b.classList.add("np");const from=fld("من رقم","text",b),to=fld("إلى رقم","text",b),iss=fld("تاريخ الإصدار","date",b);from.value=1;to.value=Math.max(...W.items.map(i=>i.no||0));iss.value=td();
+function stickerCard(){const W=wh();if(!W.items.length)return;const b=card("ستيكرات المواد");b.classList.add("np");enCard(b);const from=fld("من رقم","text",b),to=fld("إلى رقم","text",b),iss=fld("تاريخ الإصدار","date",b);from.value=1;to.value=Math.max(...W.items.map(i=>i.no||0));iss.value=td();
 el("button","تجهيز الستيكرات",()=>{const l=W.items.filter(i=>i.no>=num(from.value)&&i.no<=num(to.value)).sort((a,b)=>a.no-b.no);if(!l.length)return say("لا توجد مواد بهذه الأرقام");const box=$("stk");box.textContent="";
-for(let p=0;p<l.length;p+=24){const pg=el("div","",null,box);pg.className="pg";for(const i of l.slice(p,p+24)){const s=el("div","",null,pg);s.className="stk";el("img","",null,s).src=HL;el("b",i.n,null,s);el("strong","رقم "+i.no,null,s);el("span","الإصدار: "+dmy(iss.value),null,s);el("span","الانتهاء: "+(dmy(i.lots.map(x=>x.exp).filter(Boolean).sort()[0])||"    /    /"),null,s)}}
+for(let p=0;p<l.length;p+=24){const pg=el("div","",null,box);pg.className="pg";for(const i of l.slice(p,p+24)){const s=el("div","",null,pg);s.className="stk";el("img","",null,s).src=HL;el("b",full(i),null,s).dir="rtl";el("strong","رقم "+i.no,null,s);el("span","الإصدار: "+dmy(iss.value),null,s);el("span","الانتهاء: "+(dmy(i.lots.map(x=>x.exp).filter(Boolean).sort()[0])||"    /    /"),null,s)}}
 say(`تم تجهيز ${l.length} ستيكر`);pr.hidden=false},b).className="p";
-const pr=el("button","🖨️ طباعة الستيكرات",()=>{document.body.classList.add("pst");window.print()},b);pr.hidden=!$("stk").children.length}
+const pr=el("button","🖨️ طباعة الستيكرات",()=>{document.body.classList.remove("wkp");document.body.classList.add("pst");window.print()},b);pr.hidden=!$("stk").children.length}
+const DICT="رز:Rice,تمن:Rice,رز بسمتي:Basmati Rice,طحين:Flour,سكر:Sugar,ملح:Salt,زيت:Cooking Oil,زيت زيتون:Olive Oil,دهن:Ghee,شاي:Tea,قهوة:Coffee,حليب:Milk,حليب مجفف:Milk Powder,لبن:Yogurt,روب:Yogurt,جبن:Cheese,قيمر:Cream,زبدة:Butter,بيض:Eggs,دجاج:Chicken,صدر دجاج:Chicken Breast,افخاذ دجاج:Chicken Thighs,لحم:Meat,لحم غنم:Lamb,لحم عجل:Beef,لحم بقر:Beef,لحم مفروم:Minced Meat,سمك:Fish,ربيان:Shrimp,تونة:Tuna,معكرونة:Pasta,مكرونة:Pasta,سباغيتي:Spaghetti,شعرية:Vermicelli,برغل:Bulgur,عدس:Lentils,حمص:Chickpeas,فاصوليا:Beans,باقلاء:Fava Beans,معجون طماطة:Tomato Paste,معجون:Tomato Paste,طماطة:Tomatoes,طماطم:Tomatoes,خيار:Cucumber,بصل:Onions,ثوم:Garlic,بطاطا:Potatoes,بتيتة:Potatoes,جزر:Carrots,باذنجان:Eggplant,فلفل:Pepper,فلفل اسود:Black Pepper,خس:Lettuce,ملفوف:Cabbage,لهانة:Cabbage,قرنابيط:Cauliflower,شجر:Zucchini,باميا:Okra,بامية:Okra,سبانغ:Spinach,كرفس:Celery,معدنوس:Parsley,ليمون:Lemon,برتقال:Oranges,تفاح:Apples,موز:Bananas,رقي:Watermelon,بطيخ:Melon,عنب:Grapes,تمر:Dates,خبز:Bread,صمون:Samoon Bread,ماء:Water,عصير:Juice,بيبسي:Pepsi,خل:Vinegar,صلصة صويا:Soy Sauce,كاتشب:Ketchup,مايونيز:Mayonnaise,مربى:Jam,عسل:Honey,راشي:Tahini,دبس:Date Syrup,بهارات:Spices,كمون:Cumin,كركم:Turmeric,دارسين:Cinnamon,نشا:Starch,خميرة:Yeast,زيتون:Olives,ذرة:Corn,بزاليا:Peas,صابون:Soap,سائل غسيل الصحون:Dishwashing Liquid,زاهي:Dishwashing Liquid,مسحوق غسيل:Washing Powder,تايت:Washing Powder,قاصر:Bleach,كلور:Chlorine,ديتول:Dettol,معقم:Sanitizer,كلينكس:Tissues,محارم:Tissues,ورق تواليت:Toilet Paper,اكياس نفايات:Garbage Bags,اكياس زبالة:Garbage Bags,قفازات:Gloves,كمامات:Face Masks,اسفنج:Sponges,ورق المنيوم:Aluminium Foil,نايلون:Cling Film,طفاية حريق:Fire Extinguisher";
+const norm=t=>String(t).trim().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ");
+const EN=new Map(DICT.split(",").map(x=>{const[a,b]=x.split(":");return[norm(a),b]}));
+function enName(n){let k=norm(n),pre="";for(const[w,e]of[["مجمده","Frozen "],["مجمد","Frozen "],["طازجه","Fresh "],["طازج","Fresh "],["معلبه","Canned "],["معلب","Canned "]]){const p=k.split(" ");if(p.includes(w)){pre+=e;k=p.filter(x=>x!=w).join(" ")}}const e=EN.get(k)||EN.get(k.replace(/^ال/,""));return e?pre+e:""}
+const full=i=>{const e=i.en??enName(i.n);return e?i.n+" - "+e:i.n};
+function enCard(b){const d=el("details","",null,b);el("summary","الأسماء بالإنگليزية (تعديل)",null,d);for(const i of wh().items){const x=fld(i.n,"text",d);x.dir="ltr";x.value=i.en??enName(i.n);x.placeholder="English";x.onchange=()=>{i.en=x.value.trim()||undefined;put();$("stk").textContent="";wr();say("تم حفظ الاسم")}}}
+let wkStart="";
+function weekCard(){const W=wh();if(!W.items.length)return;const b=card("الصرف الأسبوعي للمواد");b.classList.add("wk");const plus=(d,n)=>{const[y,m,x]=d.split("-").map(Number);return iso(new Date(y,m-1,x+n,12))};
+const outs=W.log.filter(x=>x.t=="out"),first=outs.map(x=>x.d).sort()[0];const st=fld("بداية الأسبوع","date",b);st.parentNode.className="np";st.value=wkStart||plus(td(),-6);st.onchange=()=>{wkStart=st.value;wr()};
+const ds=[0,1,2,3,4,5,6].map(n=>plus(st.value||td(),n));el("div",`من ${dmy(ds[0])} إلى ${dmy(ds[6])}`,null,b);
+const wrap=el("div","",null,b);wrap.className="wrap";const t=el("table","",null,wrap),row=(v,tag)=>{const r=el("tr","",null,t);v.forEach(x=>el(tag||"td",x,null,r))};
+row(["المادة",...ds.map(d=>new Date(d+"T12:00").toLocaleDateString("ar-IQ",{weekday:"short"})),"المجموع","المعدل اليومي","الرصيد","المقترح طلبه"],"th");
+const got=first?Math.max(0,Math.min(7,days(first)*-1+1)):0;
+for(const i of W.items){const mine=outs.filter(x=>x.n==i.n&&x.u==i.u),v=ds.map(d=>mine.filter(x=>x.d==d).reduce((a,x)=>a+x.q,0)),sum=v.reduce((a,x)=>a+x,0);
+const n=Math.max(1,ds.filter(d=>first&&d>=first&&d<=td()).length),avg=sum/n,have=usable(i),need=Math.max(0,Math.ceil(avg*7+i.min-have));
+row([full(i)+" ("+i.u+")",...v.map(x=>x?fmt(x):"-"),fmt(sum),fmt(avg),fmt(have),sum?fmt(need):"-"])}
+el("div",got<7?`سُجّل ${got} من 7 أيام، والأرقام أولية حتى يكتمل الأسبوع الأول`:"المقترح = معدل الصرف × 7 + الحد الأدنى − الرصيد الصالح",null,b);
+el("button","🖨️ طباعة الصرف الأسبوعي",()=>{document.body.classList.remove("pst");document.body.classList.add("wkp");window.print()},b).className="np"}
 let ip=null;const solo=matchMedia("(display-mode: standalone)").matches;
 const flag=v=>{try{if(v===undefined)return localStorage.getItem("wdinst");v?localStorage.setItem("wdinst","1"):localStorage.removeItem("wdinst")}catch(e){}};
 $("inst").hidden=solo||!!flag();
